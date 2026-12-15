@@ -5,6 +5,7 @@ namespace Partitech\PhpMistral\Mcp;
 use Exception;
 use JsonSerializable;
 use Mcp\Client\ClientSession;
+use Mcp\Types\CallToolResult;
 use Mcp\Types\EmbeddedResource;
 use Mcp\Types\PromptMessage;
 use Mcp\Types\Role;
@@ -72,6 +73,10 @@ class McpConfig implements JsonSerializable
         // execute tool
         try{
             $callToolResult = $session->callTool($toolCallFunction->getName(), $toolCallFunction->getArguments());
+            // SDK 2.x returns a task handle only to clients that declare the Tasks extension.
+            if (!$callToolResult instanceof CallToolResult) {
+                throw new ToolExecutionException($toolCallFunction->getName(), 'MCP task results are not supported.');
+            }
             $mcpResult = new McpResult();
             $mcpResult->setFunction($toolCallFunction);
             $mcpResult->setCallToolResult($callToolResult);

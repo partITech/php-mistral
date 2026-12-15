@@ -44,7 +44,7 @@
         "php-http/multipart-stream-builder": "^1.4",
         "ext-zip": "*",
         "czproject/git-php": "^4.4",
-        "logiscape/mcp-sdk-php": "^1.1",
+        "logiscape/mcp-sdk-php": "^1.1 || ^2.0",
         "monolog/monolog": "^3.5"
     },
     "config": {
